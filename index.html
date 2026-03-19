@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sangamesh.j | Portfolio</title>
+    
+    <!-- Google Fonts: Inter (Apple-like font) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- APPLE DESIGN SYSTEM --- */
+        :root {
+            --bg-color: #000000;
+            --card-bg: #1d1d1f; /* Apple Dark Gray */
+            --input-bg: #2c2c2e;
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --accent-blue: #2997ff;
+            --accent-purple: #bf5af2;
+            --minimal-glow: 0 0 20px rgba(41, 151, 255, 0.15);
+            --font-main: 'Inter', sans-serif;
+            --transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-primary);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+            letter-spacing: -0.01em;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- ADVANCED ANIMATIONS --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes splitJoin {
+            0% { letter-spacing: 10px; opacity: 0; filter: blur(10px); }
+            100% { letter-spacing: -0.03em; opacity: 1; filter: blur(0px); }
+        }
+
+        /* --- MARQUEE ANIMATION --- */
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        .fade-up { opacity: 0; transform: translateY(30px); transition: var(--transition); }
+        .fade-up.active { opacity: 1; transform: translateY(0); }
+
+        /* --- UI COMPONENTS --- */
+        .section-subtitle {
+            text-align: center;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+            box-shadow: var(--minimal-glow);
+        }
+        .btn-primary:hover { background: #0071e3; transform: scale(1.02); }
+
+        /* --- NAVBAR --- */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.2rem; font-weight: 600; color: var(--text-primary); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: #86868b; font-size: 0.9rem; }
+        .nav-links a:hover { color: var(--text-primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(270deg, #2997ff, #bf5af2, #ffffff, #2997ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 6s ease infinite, splitJoin 1.5s ease-out forwards;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .hero-image-wrapper {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 50px rgba(41, 151, 255, 0.2);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .hero-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- BENTO GRID (About) --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            padding-bottom: 100px;
+        }
+
+        .bento-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            transform: scale(1.01);
+            background: #252525;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.08);
+        }
+
+        .card-icon { font-size: 2rem; color: var(--accent-blue); margin-bottom: 15px; }
+        .card-title { font-size: 1.4rem; font-weight: 600; margin-bottom: 10px; color: var(--text-primary); }
+        .card-text { color: var(--text-secondary); font-size: 1rem; }
+
+        .tag-container { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- PROJECTS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            transition: 0.4s;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .project-card:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 30px rgba(191, 90, 242, 0.15);
+        }
+
+        /* --- MEMORIES GALLERY SECTION --- */
+        .gallery-wrapper {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            overflow: hidden;
+            padding: 20px 0;
+            background: linear-gradient(to bottom, transparent, rgba(29, 29, 31, 0.3), transparent);
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+            animation: scroll-left 30s linear infinite;
+        }
+        
+        .gallery-track:hover {
+            animation-play-state: paused;
+        }
+
+        .gallery-card {
+            width: 300px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gallery-card:hover {
+            transform: scale(1.05);
+            z-index: 10;
+            border-color: var(--accent-blue);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-wrapper::before, .gallery-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .gallery-wrapper::before { left: 0; background: linear-gradient(to right, #000, transparent); }
+        .gallery-wrapper::after { right: 0; background: linear-gradient(to left, #000, transparent); }
+
+
+        /* --- CONTACT SECTION & SOCIALS (Updated) --- */
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(to top, #0d0d0d, #000);
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 40px auto 0;
+            text-align: left;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 8px; }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: var(--input-bg);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: #3a3a3c;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(41, 151, 255, 0.2);
+        }
+
+        /* Social Icons Animation */
+        .social-link {
+            color: var(--text-secondary);
+            font-size: 1.8rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+            display: inline-block;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1); /* Lift and grow */
+        }
+
+        /* Specific Brand Colors on Hover */
+        .social-link.github:hover { color: #ffffff; text-shadow: 0 0 15px rgba(255,255,255,0.4); }
+        .social-link.linkedin:hover { color: #0077b5; text-shadow: 0 0 15px rgba(0, 119, 181, 0.4); }
+        .social-link.instagram:hover { color: #e1306c; text-shadow: 0 0 15px rgba(225, 48, 108, 0.4); }
+
+
+        /* --- FOOTER (Highlighted) --- */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            background: #0a0a0a; /* Slightly lighter than pure black */
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.8);
+        }
+        
+        footer p {
+            color: var(--text-primary); /* Brighter text */
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .gallery-card { width: 220px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Sangamesh.j</div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Work</a></li>
+                    <li><a href="#memories">Memories</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero container">
+        <div class="fade-up">
+            <span style="color: var(--accent-blue); font-weight: 600;">Hello, I am</span>
+            <h1>Sangamesh.j</h1>
+            <p>MCA Graduate | Python & AI Developer<br>Creating smart and beautiful digital experiences.</p>
+        </div>
+
+        <div class="hero-image-wrapper fade-up" style="transition-delay: 0.2s;">
+            <!-- Updated Profile Photo Source -->
+            <img src="profile-pic (2).png" alt="Sangamesh Profile">
+        </div>
+
+        <div class="fade-up" style="margin-top: 40px; transition-delay: 0.3s;">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <span class="section-subtitle">Overview</span>
+        <h2 class="section-title fade-up">About Me.</h2>
+
+        <div class="bento-grid">
+            <div class="bento-card fade-up">
+                <i class="fas fa-user-graduate card-icon"></i>
+                <h3 class="card-title">My Journey</h3>
+                <p class="card-text">
+                    I am Sangamesh.M.Jainapur as fresher passionate about technology. I completed my <strong>BCA (Bachelor of Computer Application)</strong> at KLE College, Dharwad, and my <strong>Master of Computer Applications (MCA)</strong> at Presidency University, Bangalore.
+                </p>
+            </div>
+
+            <div class="bento-card fade-up" style="transition-delay: 0.1s;">
+                <i class="fas fa-code card-icon" style="color: var(--accent-purple);"></i>
+                <h3 class="card-title">Technical Skills</h3>
+                <div class="tag-container">
+                    <span class="tag"><i class="fab fa-python"></i> Python</span>
+                    <span class="tag"><i class="fas fa-brain"></i> AI/ML</span>
+                    <span class="tag"><i class="fas fa-database"></i> SQL</span>
+                    <span class="tag"><i class="fab fa-html5"></i> Web Design</span>
+                    <span class="tag"><i class="fab fa-js"></i> JavaScript</span>
+                </div>
+            </div>
+
+            <div class="bento-card fade-up" style="transition-delay: 0.2s;">
+                <i class="fas fa-heartbeat card-icon" style="color: #ff3b30;"></i>
+                <h3 class="card-title">IoT Health Project</h3>
+                <p class="card-text">
+                    I built a <strong>Heart Stroke Pre-detection System</strong>. It uses AI/ML to analyze blood pressure data from gadgets connected to a laptop to find early warning signs.
+                </p>
+            </div>
+
+            <div class="bento-card fade-up" style="transition-delay: 0.3s;">
+                <i class="fas fa-camera-retro card-icon" style="color: #ff9f0a;"></i>
+                <h3 class="card-title">Hobbies & Habits</h3>
+                <p class="card-text">Things I love doing in my free time:</p>
+                <div class="tag-container">
+                    <span class="tag">Editing Photos & Videos</span>
+                    <span class="tag">Playing Cricket</span>
+                    <span class="tag">Drawing</span>
+                    <span class="tag">Tech Research</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="container" style="padding-top: 50px;">
+        <span class="section-subtitle">Portfolio</span>
+        <h2 class="section-title fade-up">Latest Projects.</h2>
+
+        <div class="projects-grid">
+            <div class="project-card fade-up">
+                <h3 class="card-title">Fraud Detection</h3>
+                <p class="card-text" style="margin-bottom: 20px;">
+                    An AI system that scans transactions to catch fraud instantly using Python logic.
+                </p>
+                <a href="#" style="color: var(--accent-blue); font-size: 0.9rem;">See on GitHub ></a>
+            </div>
+
+            <div class="project-card fade-up" style="transition-delay: 0.1s;">
+                <h3 class="card-title">Habit Tracker</h3>
+                <p class="card-text" style="margin-bottom: 20px;">
+                    A web app to help you track daily tasks and boost productivity.
+                </p>
+                <a href="#" style="color: var(--accent-blue); font-size: 0.9rem;">See on GitHub ></a>
+            </div>
+
+            <div class="project-card fade-up" style="transition-delay: 0.2s;">
+                <h3 class="card-title">Portfolio Website</h3>
+                <p class="card-text" style="margin-bottom: 20px;">
+                    A fast, responsive, and beautiful personal website design (like this one!).
+                </p>
+                <a href="#" style="color: var(--accent-blue); font-size: 0.9rem;">See on GitHub ></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMORIES / GALLERY SECTION -->
+    <section id="memories" class="container" style="padding-top: 100px; padding-bottom: 50px;">
+        <span class="section-subtitle">Life & Moments</span>
+        <h2 class="section-title fade-up">Memories Gallery.</h2>
+
+        <div class="gallery-wrapper fade-up">
+            <div class="gallery-track">
+                <!-- SET 1 -->
+                <div class="gallery-card"><img src="DSC_0226.JPG" alt="Gallery Photo 1"></div>
+                <div class="gallery-card"><img src="IMG_0301.JPG.jpeg" alt="Gallery Photo 2"></div>
+                <div class="gallery-card"><img src="IMG_2235.JPG.jpeg" alt="Gallery Photo 3"></div>
+                <div class="gallery-card"><img src="IMG_4508.JPG.jpeg" alt="Gallery Photo 4"></div>
+                <div class="gallery-card"><img src="IMG_9104.JPG.jpeg" alt="Gallery Photo 5"></div>
+                <div class="gallery-card"><img src="IMG_9110.JPG.jpeg" alt="Gallery Photo 6"></div>
+                <div class="gallery-card"><img src="IMG_9206.JPG.jpeg" alt="Gallery Photo 7"></div>
+                <div class="gallery-card"><img src="12.jpg.jpg" alt="Gallery Photo 8"></div>
+                <div class="gallery-card"><img src="IMG_1488.jpg" alt="Gallery Photo 9"></div>
+                <div class="gallery-card"><img src="IMG_1516.jpg" alt="Gallery Photo 10"></div>
+                <div class="gallery-card"><img src="DSC_0307.JPG" alt="Gallery Photo 11"></div>
+
+                <!-- SET 2 -->
+                <div class="gallery-card"><img src="DSC_0226.JPG" alt="Gallery Photo 1"></div>
+                <div class="gallery-card"><img src="IMG_0301.JPG.jpeg" alt="Gallery Photo 2"></div>
+                <div class="gallery-card"><img src="IMG_2235.JPG.jpeg" alt="Gallery Photo 3"></div>
+                <div class="gallery-card"><img src="IMG_4508.JPG.jpeg" alt="Gallery Photo 4"></div>
+                <div class="gallery-card"><img src="IMG_9104.JPG.jpeg" alt="Gallery Photo 5"></div>
+                <div class="gallery-card"><img src="IMG_9110.JPG.jpeg" alt="Gallery Photo 6"></div>
+                <div class="gallery-card"><img src="IMG_9206.JPG.jpeg" alt="Gallery Photo 7"></div>
+                <div class="gallery-card"><img src="12.jpg.jpg" alt="Gallery Photo 8"></div>
+                <div class="gallery-card"><img src="IMG_1488.jpg" alt="Gallery Photo 9"></div>
+                <div class="gallery-card"><img src="IMG_1516.jpg" alt="Gallery Photo 10"></div>
+                <div class="gallery-card"><img src="DSC_0307.JPG" alt="Gallery Photo 11"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container fade-up">
+            <span class="section-subtitle">Get in Touch</span>
+            <h2 class="section-title">Let's Connect.</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 30px;">
+                Have a project or want to say hi? Fill out the form below.
+            </p>
+
+            <div class="contact-form">
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="contactName">Your Name</label>
+                        <input id="contactName" name="name" type="text" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="contactEmail">Your Mail</label>
+                        <input id="contactEmail" name="email" type="email" class="form-input" placeholder="name@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="contactMessage">Description</label>
+                        <textarea id="contactMessage" name="message" class="form-input" rows="4" placeholder="How can I help you?" required></textarea>
+                    </div>
+                    <input type="hidden" name="_subject" value="New Portfolio Contact Message">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                        Send Message
+                    </button>
+                    <p id="contactStatus" style="margin-top: 12px; color: var(--text-secondary); font-size: 0.9rem;"></p>
+                </form>
+            </div>
+
+            <!-- Social Links with Color Effects -->
+            <div style="margin-top: 50px; display: flex; justify-content: center; gap: 30px;">
+                <a href="https://github.com/Sangameshjainapur36" target="_blank" rel="noopener noreferrer" class="social-link github"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/sangamesh-jainapur-2767b0268?" target="_blank" rel="noopener noreferrer" class="social-link linkedin"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/sanga_m_j_?igsh=MTR0djE1eXpkdnZ1cg==" target="_blank" rel="noopener noreferrer" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Highlighted) -->
+    <footer>
+        <p>© 2026 Sangamesh.j. Designed with simple elegance.</p>
+    </footer>
+
+    <!-- Animation Script -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        const contactForm = document.getElementById('contactForm');
+        const contactStatus = document.getElementById('contactStatus');
+
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!name || !email || !message) {
+                contactStatus.textContent = 'Please fill all fields before sending.';
+                return;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                contactStatus.textContent = 'Email looks invalid, please check your details once.';
+                return;
+            }
+
+            contactStatus.textContent = 'Sending your message...';
+
+            if (window.location.protocol === 'file:') {
+                contactStatus.textContent = 'Form sending needs a web server. Please host this page (not file://) and try again.';
+                return;
+            }
+
+            const formData = new FormData(contactForm);
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/sanguforwork123@gmail.com', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Send failed');
+                }
+
+                contactStatus.textContent = 'Contacted successfully. I will get back to you soon. Thank you!';
+                contactForm.reset();
+            } catch (error) {
+                contactStatus.textContent = 'Unable to send right now. Please try again in a moment.';
+            }
+        });
+    </script>
+
+</body>
+</html>

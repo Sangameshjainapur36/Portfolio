@@ -1,0 +1,7 @@
+# Netlify redirects configuration
+# Handle SPA routing - serve index.html for all routes
+/*    /index.html   200
+
+# Redirect formsubmit.co to prevent spam and enable AJAX form submissions
+# This is already handled in the form, but this ensures proper routing
+

@@ -1,0 +1,42 @@
+[build]
+  # Build command - empty for static site
+  command = ""
+  # Publish directory - where the site files are located
+  publish = "."
+
+[build.environment]
+  # Node version for any processing
+  NODE_VERSION = "18"
+
+# Redirects configuration (also in _redirects file)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Cache control for performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache static assets
+[[headers]]
+  for = "*.jpg"
+  for = "*.jpeg"
+  for = "*.png"
+  for = "*.gif"
+  for = "*.svg"
+  for = "*.ico"
+  for = "*.css"
+  for = "*.js"
+  for = "*.woff"
+  for = "*.woff2"
+  for = "*.ttf"
+  for = "*.eot"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
